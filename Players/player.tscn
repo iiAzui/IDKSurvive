@@ -1,0 +1,96 @@
+[gd_scene load_steps=6 format=3 uid="uid://h8fuog3yqmwi"]
+
+[ext_resource type="Script" uid="uid://b1j8wyr4l5ayn" path="res://Scripts/player.gd" id="1_jmsna"]
+[ext_resource type="Texture2D" uid="uid://ccuxiimn1ex0e" path="res://Players/Bob/Bob1.png" id="2_yfne6"]
+[ext_resource type="Texture2D" uid="uid://b51lwgquv5vq8" path="res://eyestrain/Untitled.png" id="3_dju3o"]
+[ext_resource type="Texture2D" uid="uid://cki723shessd5" path="res://Weapons/Ruler.png" id="4_k6ps1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jrls"]
+size = Vector2(192, 524)
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(0.25, 0.25)
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_jmsna")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_yfne6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7, 12)
+shape = SubResource("RectangleShape2D_6jrls")
+
+[node name="Blindness" type="Node2D" parent="."]
+visible = false
+z_index = 4095
+
+[node name="Sprite2D" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.278431)
+position = Vector2(0, 23.9998)
+scale = Vector2(5, 6.51852)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.627451)
+scale = Vector2(10, 10)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(15, 15.0432)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(20, 20)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(25, 25)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(30, 30)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(40, 40)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(45, 45)
+texture = ExtResource("3_dju3o")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Blindness"]
+self_modulate = Color(1, 1, 1, 0.823529)
+position = Vector2(0, 14.0002)
+scale = Vector2(50, 50)
+texture = ExtResource("3_dju3o")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Ruler" type="Node2D" parent="."]
+rotation = -0.7853982
+
+[node name="Ruler" type="Sprite2D" parent="Ruler"]
+position = Vector2(312, -4.0000153)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_k6ps1")
+
+[node name="RulerTimer" type="Timer" parent="Ruler"]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Ruler/RulerTimer" to="." method="_on_ruler_timer_timeout"]
